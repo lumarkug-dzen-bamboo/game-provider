@@ -1,0 +1,35 @@
+# Local development stack. Not for production.
+name: casino-dev
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: casino
+      POSTGRES_PASSWORD: casino
+      POSTGRES_DB: casino
+    ports: ["5432:5432"]
+    volumes: ["pg:/var/lib/postgresql/data", "../services/wallet/migrations:/docker-entrypoint-initdb.d:ro"]
+  redis:
+    image: redis:8
+    ports: ["6379:6379"]
+  nats:
+    image: nats:2.11
+    command: ["-js"]
+    ports: ["4222:4222", "8222:8222"]
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    ports: ["8123:8123"]
+  wallet:
+    build: { context: ../services, dockerfile: Dockerfile, args: { SERVICE: wallet } }
+    environment: { WALLET_ADDR: ":8081" }
+    ports: ["8081:8081"]
+  game-gateway:
+    build: { context: ../services, dockerfile: Dockerfile, args: { SERVICE: game-gateway } }
+    environment:
+      GATEWAY_ADDR: ":8082"
+      WALLET_URL: "http://wallet:8081"
+      GENERIC_AGGREGATOR_SECRET: "dev-only-secret"
+    ports: ["8082:8082"]
+    depends_on: [wallet]
+volumes:
+  pg: {}

@@ -1,0 +1,13 @@
+{
+  "name": "casino-platform",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "test:go": "cd services && go test ./wallet/... ./game-gateway/...",
+    "dev:infra": "docker compose -f infra/docker-compose.yml up -d"
+  }
+}

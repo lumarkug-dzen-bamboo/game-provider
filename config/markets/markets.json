@@ -1,0 +1,10 @@
+[
+  { "country": "CA", "jurisdiction": "curacao", "status": "planned", "currencies": ["CAD", "USDT", "USDC"], "languages": ["en", "fr"], "note": "Ontario and Alberta excluded (local regulation)" },
+  { "country": "MX", "jurisdiction": "curacao", "status": "planned", "currencies": ["MXN", "USDT", "USDC"], "languages": ["es"] },
+  { "country": "CL", "jurisdiction": "curacao", "status": "planned", "currencies": ["CLP", "USDT", "USDC"], "languages": ["es"] },
+  { "country": "UZ", "jurisdiction": "curacao", "status": "planned", "currencies": ["UZS", "USDT"], "languages": ["uz", "ru"], "note": "test market" },
+  { "country": "KG", "jurisdiction": "curacao", "status": "planned", "currencies": ["KGS", "USDT"], "languages": ["ru", "ky"], "note": "test market" },
+  { "country": "AZ", "jurisdiction": "curacao", "status": "planned", "currencies": ["AZN", "USDT"], "languages": ["az", "ru"], "note": "test market" },
+  { "country": "NG", "jurisdiction": "nigeria-lagos", "status": "planned", "currencies": ["NGN"], "languages": ["en"], "note": "needs local entity and state licence" },
+  { "country": "BR", "jurisdiction": "curacao", "status": "closed", "currencies": [], "languages": ["pt"], "note": "closed until at least 2027-03" }
+]
