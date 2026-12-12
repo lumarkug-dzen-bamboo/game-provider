@@ -42,20 +42,43 @@ export interface JurisdictionConfig {
     addressScreening: boolean;
   };
   reporting: { regulatorReports: string[] };
+  /**
+   * What the platform may do while status is "applying" (licence not yet
+   * granted). Default: no real money; registration, KYC and demo play only.
+   */
+  preLicence?: { realMoney: boolean };
 }
+
+export type Product = 'casino' | 'sportsbook';
 
 /** A market is a country (or country minus regions) served under one jurisdiction. */
 export interface MarketConfig {
   country: string; // ISO 3166-1 alpha-2
   jurisdiction: string; // JurisdictionConfig.code
   status: 'live' | 'test' | 'planned' | 'closed';
+  /** Products open in this market. Sportsbook comes later via a provider. */
+  products: Product[];
   currencies: Currency[];
   languages: string[];
   note?: string;
 }
 
+/**
+ * Operating mode of a licence. "licensed" = real-money play. "pre_licence" =
+ * the licence is being applied for: real money only if the config allows it.
+ */
+export type OperatingMode = 'licensed' | 'pre_licence';
+
+export function operatingMode(j: JurisdictionConfig): OperatingMode {
+  return j.status === 'active' ? 'licensed' : 'pre_licence';
+}
+
+export function realMoneyAllowed(j: JurisdictionConfig): boolean {
+  return operatingMode(j) === 'licensed' || j.preLicence?.realMoney === true;
+}
+
 export type GeoDecision =
-  | { allowed: true; jurisdiction: string; market: MarketConfig }
+  | { allowed: true; jurisdiction: string; market: MarketConfig; mode: OperatingMode; realMoney: boolean }
   | { allowed: false; reason: 'no_market' | 'market_closed' | 'country_blocked' | 'region_blocked' | 'jurisdiction_inactive' };
 
 export function resolveMarket(
@@ -72,5 +95,5 @@ export function resolveMarket(
   if (!j || j.status === 'planned') return { allowed: false, reason: 'jurisdiction_inactive' };
   if (j.blockedCountries.includes(cc)) return { allowed: false, reason: 'country_blocked' };
   if (region && j.blockedRegions.includes(`${cc}-${region.toUpperCase()}`)) return { allowed: false, reason: 'region_blocked' };
-  return { allowed: true, jurisdiction: j.code, market };
+  return { allowed: true, jurisdiction: j.code, market, mode: operatingMode(j), realMoney: realMoneyAllowed(j) };
 }

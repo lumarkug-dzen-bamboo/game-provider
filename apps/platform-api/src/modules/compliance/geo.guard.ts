@@ -18,6 +18,24 @@ export class GeoGuard implements CanActivate {
     if (!decision.allowed) throw new ForbiddenException({ error: 'geo_blocked', reason: decision.reason });
     req.market = decision.market;
     req.jurisdiction = decision.jurisdiction;
+    req.operatingMode = decision.mode;
+    req.realMoney = decision.realMoney;
+    return true;
+  }
+}
+
+/**
+ * Put after GeoGuard on every real-money endpoint (cashier, real-mode game
+ * launch). Before the licence is granted the platform runs registration, KYC
+ * and demo play only, unless the jurisdiction config sets preLicence.realMoney.
+ */
+@Injectable()
+export class RealMoneyGuard implements CanActivate {
+  canActivate(ctx: ExecutionContext): boolean {
+    const req = ctx.switchToHttp().getRequest();
+    if (req.realMoney !== true) {
+      throw new ForbiddenException({ error: 'real_money_disabled', mode: req.operatingMode ?? 'unknown' });
+    }
     return true;
   }
 }

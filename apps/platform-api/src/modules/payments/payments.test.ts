@@ -53,3 +53,16 @@ test('crypto withdrawal to a sanctioned address is blocked before payout', async
   assert.equal(ok.status, 'pending');
   assert.equal(paid, true);
 });
+
+test('config routes: Canada Interac goes Gigadat then VoPay, USDT goes B2BINPAY then NOWPayments', async () => {
+  const { loadRoutingRules } = await import('./routing-config');
+  const { PROVIDERS } = await import('./payments.module');
+  const { join } = await import('node:path');
+  const router = new PaymentRouter(PROVIDERS(), loadRoutingRules(join(__dirname, '../../../../../config')));
+  const interac = await router.route({ ...intent, country: 'CA', currency: 'CAD', method: 'interac' });
+  assert.deepEqual(interac.attempts.map((a) => a.psp), ['gigadat', 'vopay']);
+  const usdt = await router.route({ ...intent, country: 'CA', currency: 'USDT', method: 'crypto' });
+  assert.deepEqual(usdt.attempts.map((a) => a.psp), ['b2binpay', 'nowpayments']);
+  const cardMx = await router.route({ ...intent, country: 'MX', currency: 'MXN', method: 'card' });
+  assert.equal(cardMx.result.reason, 'no_route');
+});

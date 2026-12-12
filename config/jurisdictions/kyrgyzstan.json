@@ -1,0 +1,31 @@
+{
+  "code": "kyrgyzstan",
+  "name": "Kyrgyzstan local gambling licence (reserved)",
+  "status": "planned",
+  "regulator": "TBD",
+  "legalEntity": "TBD local entity",
+  "blockedCountries": [],
+  "blockedRegions": [],
+  "kyc": {
+    "beforeFirstWithdrawal": true,
+    "lifetimeDepositThresholdEur": 0,
+    "sanctionsAndPepScreening": true,
+    "minimumAge": 18
+  },
+  "responsibleGaming": {
+    "depositLimitsMandatory": false,
+    "selfExclusion": true
+  },
+  "crypto": {
+    "enabled": false,
+    "allowedCurrencies": [],
+    "segregatedWallets": true,
+    "addressScreening": true
+  },
+  "reporting": {
+    "regulatorReports": []
+  },
+  "preLicence": {
+    "realMoney": false
+  }
+}

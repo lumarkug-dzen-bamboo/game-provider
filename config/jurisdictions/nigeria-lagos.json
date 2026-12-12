@@ -12,7 +12,23 @@
     "sanctionsAndPepScreening": true,
     "minimumAge": 18
   },
-  "responsibleGaming": { "depositLimitsMandatory": false, "selfExclusion": true },
-  "crypto": { "enabled": false, "allowedCurrencies": [], "segregatedWallets": true, "addressScreening": true },
-  "reporting": { "regulatorReports": ["monthly_ggr", "tax_return"] }
+  "responsibleGaming": {
+    "depositLimitsMandatory": false,
+    "selfExclusion": true
+  },
+  "crypto": {
+    "enabled": false,
+    "allowedCurrencies": [],
+    "segregatedWallets": true,
+    "addressScreening": true
+  },
+  "reporting": {
+    "regulatorReports": [
+      "monthly_ggr",
+      "tax_return"
+    ]
+  },
+  "preLicence": {
+    "realMoney": false
+  }
 }

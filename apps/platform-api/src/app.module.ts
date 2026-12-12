@@ -11,6 +11,7 @@ import { RiskModule } from './modules/risk/risk.module';
 import { ResponsibleGamingModule } from './modules/responsible-gaming/responsible-gaming.module';
 import { SupportModule } from './modules/support/support.module';
 import { BackofficeModule } from './modules/backoffice/backoffice.module';
+import { SportsbookModule } from './modules/sportsbook/sportsbook.module';
 
 @Controller()
 class HealthController {
@@ -34,6 +35,7 @@ class HealthController {
     ResponsibleGamingModule,
     SupportModule,
     BackofficeModule,
+    SportsbookModule,
   ],
   controllers: [HealthController],
 })

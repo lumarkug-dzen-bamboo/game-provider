@@ -26,6 +26,11 @@ test('app boots, loads config and enforces geo rules on registration', async () 
     const j = app.get(JurisdictionService);
     assert.equal(j.get('curacao')?.crypto.segregatedWallets, true);
     assert.equal(j.resolve('CA', 'ON').allowed, false);
+    assert.deepEqual(j.resolve('UZ'), { allowed: false, reason: 'market_closed' });
+    assert.deepEqual(j.resolve('KG'), { allowed: false, reason: 'market_closed' });
+    // Licence is still being applied for: Canada is open, but without real money.
+    const ca = j.resolve('CA', 'QC');
+    assert.ok(ca.allowed && ca.mode === 'pre_licence' && ca.realMoney === false);
   } finally {
     await app.close();
   }
@@ -38,12 +43,14 @@ test('registration succeeds in a live market and publishes player.registered', a
   const dir = mkdtempSync(join(tmpdir(), 'cfg-'));
   mkdirSync(join(dir, 'jurisdictions'));
   mkdirSync(join(dir, 'markets'));
+  mkdirSync(join(dir, 'payments'));
   const repoCfg = join(__dirname, '../../../config');
   const curacao = JSON.parse(readFileSync(join(repoCfg, 'jurisdictions/curacao.json'), 'utf8'));
   writeFileSync(join(dir, 'jurisdictions/curacao.json'), JSON.stringify({ ...curacao, status: 'active' }));
   writeFileSync(join(dir, 'markets/markets.json'), JSON.stringify([
-    { country: 'MX', jurisdiction: 'curacao', status: 'live', currencies: ['MXN', 'USDT'], languages: ['es'] },
+    { country: 'MX', jurisdiction: 'curacao', status: 'live', products: ['casino'], currencies: ['MXN', 'USDT'], languages: ['es'] },
   ]));
+  writeFileSync(join(dir, 'payments/routing.json'), readFileSync(join(repoCfg, 'payments/routing.json')));
   process.env.CONFIG_DIR = dir;
   const { EventBus } = await import('./common/event-bus');
   const app = await NestFactory.create(AppModule, { logger: false });

@@ -4,8 +4,27 @@
   "status": "applying",
   "regulator": "CGA",
   "legalEntity": "TBD Curaçao B.V.",
-  "blockedCountries": ["US", "GB", "FR", "NL", "ES", "IT", "AU", "CW", "BR", "IR", "KP", "SY", "CU"],
-  "blockedRegions": ["CA-ON", "CA-AB"],
+  "blockedCountries": [
+    "US",
+    "GB",
+    "FR",
+    "NL",
+    "ES",
+    "IT",
+    "AU",
+    "CW",
+    "BR",
+    "IR",
+    "KP",
+    "SY",
+    "CU",
+    "UZ",
+    "KG"
+  ],
+  "blockedRegions": [
+    "CA-ON",
+    "CA-AB"
+  ],
   "kyc": {
     "beforeFirstWithdrawal": true,
     "lifetimeDepositThresholdEur": 200000,
@@ -19,9 +38,20 @@
   },
   "crypto": {
     "enabled": true,
-    "allowedCurrencies": ["USDT", "USDC"],
+    "allowedCurrencies": [
+      "USDT",
+      "USDC"
+    ],
     "segregatedWallets": true,
     "addressScreening": true
   },
-  "reporting": { "regulatorReports": ["monthly_ggr", "aml_suspicious_activity"] }
+  "reporting": {
+    "regulatorReports": [
+      "monthly_ggr",
+      "aml_suspicious_activity"
+    ]
+  },
+  "preLicence": {
+    "realMoney": false
+  }
 }
