@@ -1,0 +1,39 @@
+{
+  "_note": "Cascade order per route. First matching rule wins. Providers come from apps/platform-api/src/modules/payments/providers.",
+  "rules": [
+    {
+      "country": "CA",
+      "method": "interac",
+      "direction": "deposit",
+      "cascade": [
+        "gigadat",
+        "vopay"
+      ]
+    },
+    {
+      "country": "CA",
+      "method": "interac",
+      "direction": "withdrawal",
+      "cascade": [
+        "gigadat",
+        "vopay"
+      ]
+    },
+    {
+      "method": "crypto",
+      "currency": "USDT",
+      "cascade": [
+        "b2binpay",
+        "nowpayments"
+      ]
+    },
+    {
+      "method": "crypto",
+      "currency": "USDC",
+      "cascade": [
+        "b2binpay",
+        "nowpayments"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+[
+  {
+    "country": "CA",
+    "jurisdiction": "curacao",
+    "status": "live",
+    "products": [
+      "casino"
+    ],
+    "currencies": [
+      "CAD",
+      "USDT",
+      "USDC"
+    ],
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "note": "First market. Ontario (CA-ON) and Alberta (CA-AB) blocked by the licence config"
+  },
+  {
+    "country": "MX",
+    "jurisdiction": "curacao",
+    "status": "planned",
+    "products": [
+      "casino"
+    ],
+    "currencies": [
+      "MXN",
+      "USDT",
+      "USDC"
+    ],
+    "languages": [
+      "es"
+    ]
+  },
+  {
+    "country": "CL",
+    "jurisdiction": "curacao",
+    "status": "planned",
+    "products": [
+      "casino"
+    ],
+    "currencies": [
+      "CLP",
+      "USDT",
+      "USDC"
+    ],
+    "languages": [
+      "es"
+    ]
+  },
+  {
+    "country": "AZ",
+    "jurisdiction": "curacao",
+    "status": "planned",
+    "products": [
+      "casino"
+    ],
+    "currencies": [
+      "AZN",
+      "USDT"
+    ],
+    "languages": [
+      "az",
+      "ru"
+    ]
+  },
+  {
+    "country": "UZ",
+    "jurisdiction": "uzbekistan",
+    "status": "closed",
+    "products": [
+      "casino"
+    ],
+    "currencies": [
+      "UZS"
+    ],
+    "languages": [
+      "uz",
+      "ru"
+    ],
+    "note": "Geo-blocked. Reserved for a local licence"
+  },
+  {
+    "country": "KG",
+    "jurisdiction": "kyrgyzstan",
+    "status": "closed",
+    "products": [
+      "casino"
+    ],
+    "currencies": [
+      "KGS"
+    ],
+    "languages": [
+      "ru",
+      "ky"
+    ],
+    "note": "Geo-blocked. Reserved for a local licence"
+  },
+  {
+    "country": "NG",
+    "jurisdiction": "nigeria-lagos",
+    "status": "planned",
+    "products": [
+      "casino"
+    ],
+    "currencies": [
+      "NGN"
+    ],
+    "languages": [
+      "en"
+    ],
+    "note": "Needs local entity and state licence"
+  },
+  {
+    "country": "BR",
+    "jurisdiction": "curacao",
+    "status": "closed",
+    "products": [],
+    "currencies": [],
+    "languages": [
+      "pt"
+    ],
+    "note": "Closed until at least 2027-03"
+  }
+]

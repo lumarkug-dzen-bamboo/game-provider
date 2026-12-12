@@ -1,0 +1,34 @@
+{
+  "code": "nigeria-lagos",
+  "name": "Lagos State Lotteries and Gaming Authority",
+  "status": "planned",
+  "regulator": "LSLGA",
+  "legalEntity": "TBD Nigerian Ltd",
+  "blockedCountries": [],
+  "blockedRegions": [],
+  "kyc": {
+    "beforeFirstWithdrawal": true,
+    "lifetimeDepositThresholdEur": 0,
+    "sanctionsAndPepScreening": true,
+    "minimumAge": 18
+  },
+  "responsibleGaming": {
+    "depositLimitsMandatory": false,
+    "selfExclusion": true
+  },
+  "crypto": {
+    "enabled": false,
+    "allowedCurrencies": [],
+    "segregatedWallets": true,
+    "addressScreening": true
+  },
+  "reporting": {
+    "regulatorReports": [
+      "monthly_ggr",
+      "tax_return"
+    ]
+  },
+  "preLicence": {
+    "realMoney": false
+  }
+}
